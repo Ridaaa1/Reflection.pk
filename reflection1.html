@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reflection.pk - Scented Candles</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', sans-serif; background-color: #fff; color: #333; }
+    header { background-color: #ffc0cb; padding: 1rem; text-align: center; }
+    header h1 { font-size: 2rem; }
+    nav { display: flex; justify-content: center; gap: 1rem; background: #f7f7f7; padding: 0.5rem; }
+    nav a { text-decoration: none; color: #555; font-weight: bold; }
+    .section { padding: 2rem; }
+    .section h2 { margin-bottom: 1rem; font-size: 1.5rem; color: #555; }
+    .products { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }
+    .product { border: 1px solid #ddd; padding: 1rem; width: 250px; border-radius: 10px; text-align: center; background: #fafafa; }
+    .product img { width: 100%; height: 200px; object-fit: cover; border-radius: 10px; }
+    .product h3 { margin: 0.5rem 0; }
+    .product p { margin: 0.5rem 0; font-weight: bold; }
+    .btn { background-color: #ffc0cb; border: none; padding: 0.5rem 1rem; border-radius: 5px; cursor: pointer; }
+    .btn:hover { background-color: #ffb6c1; }
+    .cart-section, .contact-section { padding: 2rem; background: #f0f0f0; }
+    form { display: flex; flex-direction: column; gap: 0.5rem; max-width: 400px; margin: auto; }
+    input, textarea { padding: 0.5rem; border: 1px solid #ccc; border-radius: 5px; }
+    .cart-items { margin: 1rem 0; }
+    footer { background: #ffc0cb; text-align: center; padding: 1rem; }
+    @media (max-width: 768px) {
+      .products { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Reflection.pk - Scented Candles</h1>
+	<h3>A reflection of passion, in every product</h3>
+  </header>
+
+  <nav>
+    <a href="#bubble">Bubble Candles</a>
+    <a href="#teddy">Teddy Candles</a>
+    <a href="#floral">Floral Candles</a>
+    <a href="#cart">Cart</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <section id="bubble" class="section">
+    <h2>Bubble Candles</h2>
+    <div class="products">
+      <div class="product">
+        <img src="pyrple.jpg" />
+        <h3>Lavender Calm</h3>
+        <p>Rs. 550</p>
+        <button class="btn" onclick="addToCart('Lavender Calm', 550)">Add to Cart</button>
+      </div>
+      <div class="product">
+        <img src="pink.jpg" />
+        <h3>Rose Bloom</h3>
+        <p>Rs. 600</p>
+        <button class="btn" onclick="addToCart('Rose Bloom', 600)">Add to Cart</button>
+      </div>
+      <div class="product">
+        <img src="blue bub.jpg" />
+        <h3>Dreamy Jasmine</h3>
+        <p>Rs. 580</p>
+        <button class="btn" onclick="addToCart('Dreamy Jasmine', 580)">Add to Cart</button>
+      </div>
+      <div class="product">
+        <img src="C:\Users\Hp\Downloads\SnapInsta.to_470932208_1373860453599680_808040871874307573_n.jpg" />
+        <h3>Cream Bubble</h3>
+        <p>Rs. 570</p>
+        <button class="btn" onclick="addToCart('Cream Bubble', 570)">Add to Cart</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="teddy" class="section">
+    <h2>Teddy Bear Candles</h2>
+    <div class="products">
+      <div class="product">
+        <img src="B Teddy.jpg" />
+        <h3>Vanilla Drift</h3>
+        <p>Rs. 650</p>
+        <button class="btn" onclick="addToCart('Vanilla Drift', 650)">Add to Cart</button>
+      </div>
+      <div class="product">
+        <img src="purple tedddy.jpg" />
+        <h3>Lilac Dream</h3>
+        <p>Rs. 670</p>
+        <button class="btn" onclick="addToCart('Lilac Dream', 670)">Add to Cart</button>
+      </div>
+      <div class="product">
+        <img src="pimk teddy.jpg" />
+        <h3>Rose Elixir</h3>
+        <p>Rs. 620</p>
+        <button class="btn" onclick="addToCart('Rose Elixir', 620)">Add to Cart</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="floral" class="section">
+    <h2>Floral Candles</h2>
+    <div class="products">
+      <div class="product">
+        <img src="purp flwr.jpg" />
+        <h3>Lavender Bloom</h3>
+        <p>Rs. 580</p>
+        <button class="btn" onclick="addToCart('Lavender Bloom', 580)">Add to Cart</button>
+      </div>
+      <div class="product">
+        <img src="pink f.jpg" />
+        <h3>Jasmine Aura</h3>
+        <p>Rs. 600</p>
+        <button class="btn" onclick="addToCart('Jasmine Aura', 600)">Add to Cart</button>
+      </div>
+      <div class="product">
+        <img src="w flower.jpg" />
+        <h3>Pink Dusk Daisy</h3>
+        <p>Rs. 590</p>
+        <button class="btn" onclick="addToCart('Pink Dusk Daisy', 590)">Add to Cart</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="cart" class="cart-section">
+    <h2>Shopping Cart</h2>
+    <div class="cart-items" id="cartItems"></div>
+    <p id="total"></p>
+    <a id="checkoutLink" class="btn" target="_blank">Checkout via WhatsApp</a>
+  </section>
+
+  <section id="contact" class="contact-section">
+    <h2>Contact Us</h2>
+    <form>
+      <input type="text" placeholder="Your Name" required />
+      <input type="email" placeholder="Your Email" required />
+      <textarea placeholder="Your Message" rows="4" required></textarea>
+      <button class="btn">Send Message</button>
+    </form>
+    <p style="text-align:center;margin-top:1rem">Follow us on Instagram: <a href="https://www.instagram.com/reflection_pk_?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank">@reflection.pk</a></p>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Reflection.pk. All rights reserved.</p>
+  </footer>
+
+  <script>
+    let cart = [];
+    function addToCart(name, price) {
+      cart.push({ name, price });
+      displayCart();
+    }
+
+    function displayCart() {
+      const cartItems = document.getElementById('cartItems');
+      cartItems.innerHTML = cart.map(item => `<p>${item.name} - Rs. ${item.price}</p>`).join('');
+      const total = cart.reduce((sum, item) => sum + item.price, 0);
+      document.getElementById('total').textContent = `Total: Rs. ${total}`;
+      const message = encodeURIComponent(cart.map(i => `${i.name} - Rs. ${i.price}`).join('\n') + `\nTotal: Rs. ${total}`);
+      document.getElementById('checkoutLink').href = `https://wa.me/923222209761?text=${message}`;
+    }
+  </script>
+</body>
+</html>
